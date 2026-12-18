@@ -1,7 +1,7 @@
 """Typed, validated configuration. Every model is strict (unknown keys fail) and immutable."""
 
 from pathlib import PurePosixPath, PureWindowsPath
-from typing import Annotated, Self
+from typing import Annotated, Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator, model_validator
 
@@ -10,7 +10,7 @@ Identifier = Annotated[str, Field(pattern=r"^[a-z0-9-]{1,64}$")]
 NonEmptyText = Annotated[str, Field(min_length=1, max_length=200)]
 
 
-class _Strict(BaseModel):
+class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
@@ -22,7 +22,7 @@ def _reject_duplicates(ids: list[str], what: str) -> None:
         seen.add(item)
 
 
-class Palette(_Strict):
+class Palette(StrictModel):
     bg: HexColor
     panel: HexColor
     line: HexColor
@@ -33,7 +33,7 @@ class Palette(_Strict):
     secondary: HexColor
 
 
-class Watermark(_Strict):
+class Watermark(StrictModel):
     text: Annotated[str, Field(min_length=1, max_length=40)]
     image: str | None = None
 
@@ -50,7 +50,7 @@ class Watermark(_Strict):
         return value
 
 
-class BrandConfig(_Strict):
+class BrandConfig(StrictModel):
     name: Annotated[str, Field(min_length=1, max_length=40)]
     handle: Annotated[str, Field(pattern=r"^@[A-Za-z0-9._]{1,30}$")]
     tagline: Annotated[str, Field(max_length=80)]
@@ -58,7 +58,7 @@ class BrandConfig(_Strict):
     palette: Palette
 
 
-class Source(_Strict):
+class Source(StrictModel):
     id: Identifier
     name: NonEmptyText
     feed_url: HttpUrl
@@ -81,7 +81,7 @@ class Source(_Strict):
         return self
 
 
-class SourcesConfig(_Strict):
+class SourcesConfig(StrictModel):
     sources: Annotated[list[Source], Field(min_length=1)]
 
     @model_validator(mode="after")
@@ -90,13 +90,13 @@ class SourcesConfig(_Strict):
         return self
 
 
-class Topic(_Strict):
+class Topic(StrictModel):
     id: Identifier
     label: NonEmptyText
     keywords: Annotated[list[NonEmptyText], Field(min_length=1)]
 
 
-class TopicsConfig(_Strict):
+class TopicsConfig(StrictModel):
     topics: Annotated[list[Topic], Field(min_length=1)]
 
     @model_validator(mode="after")
@@ -105,23 +105,43 @@ class TopicsConfig(_Strict):
         return self
 
 
-class PlatformConfig(_Strict):
+class PlatformConfig(StrictModel):
     enabled: bool
     ssm_prefix: Annotated[str, Field(pattern=r"^/[a-z0-9/_-]+$")]
 
 
-class PlatformsConfig(_Strict):
+class PlatformsConfig(StrictModel):
     instagram: PlatformConfig
     youtube: PlatformConfig
     threads: PlatformConfig
     x: PlatformConfig
 
 
-class AppConfig(_Strict):
+class VoiceConfig(StrictModel):
+    provider: Literal["kokoro"]
+    voice: Annotated[str, Field(pattern=r"^[a-z]{2}_[a-z]+$")]
+    speed: Annotated[float, Field(ge=0.5, le=2.0)]
+
+
+class RenderConfig(StrictModel):
+    fps: Annotated[int, Field(ge=24, le=60)]
+    width: Annotated[int, Field(ge=360, le=4096)]
+    height: Annotated[int, Field(ge=360, le=4096)]
+    scene_padding_ms: Annotated[int, Field(ge=0, le=2000)]
+    min_scene_ms: Annotated[int, Field(ge=500, le=10000)]
+
+
+class ProductionConfig(StrictModel):
+    voice: VoiceConfig
+    render: RenderConfig
+
+
+class AppConfig(StrictModel):
     brand: BrandConfig
     sources: SourcesConfig
     topics: TopicsConfig
     platforms: PlatformsConfig
+    production: ProductionConfig
 
     def unknown_source_topics(self) -> list[tuple[str, str]]:
         """(source id, topic id) pairs where a source names a topic that does not exist."""

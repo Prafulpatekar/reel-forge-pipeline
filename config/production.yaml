@@ -1,0 +1,10 @@
+voice:
+  provider: kokoro
+  voice: af_heart
+  speed: 1.0
+render:
+  fps: 30
+  width: 1080
+  height: 1920
+  scene_padding_ms: 350
+  min_scene_ms: 2000

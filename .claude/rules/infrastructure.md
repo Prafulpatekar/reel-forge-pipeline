@@ -5,7 +5,7 @@ paths:
 
 # Infrastructure rules (Terraform / AWS)
 
-- Everything in AWS is created by Terraform. No click-ops except one-time account setup (root MFA, budget alert if bootstrapping, Bedrock model access).
+- Everything in AWS is created by Terraform. No click-ops except one-time account setup (root MFA, budget alert if bootstrapping).
 - Remote state in a private, encrypted, versioned S3 bucket with state locking. State is never committed.
 - `var.enabled` turns schedules on or off. Already-scheduled one-off publish schedules are handled separately.
 - Cost guardrails: no NAT gateways, load balancers, always-on EC2/ECS, or provisioned concurrency. Lambda outside a VPC unless a requirement forces it. DynamoDB on-demand (or minimal provisioned). S3 lifecycle rules expire temporary media.

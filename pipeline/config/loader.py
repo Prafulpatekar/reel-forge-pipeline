@@ -11,9 +11,11 @@ from pipeline.config.models import (
     AppConfig,
     BrandConfig,
     PlatformsConfig,
+    ProductionConfig,
     SourcesConfig,
     TopicsConfig,
 )
+from pipeline.validation import describe_errors
 
 
 class ConfigError(Exception):
@@ -25,15 +27,8 @@ _FILES: dict[str, tuple[str, type[BaseModel]]] = {
     "sources": ("sources.yaml", SourcesConfig),
     "topics": ("topics.yaml", TopicsConfig),
     "platforms": ("platforms.yaml", PlatformsConfig),
+    "production": ("production.yaml", ProductionConfig),
 }
-
-
-def _describe(error: ValidationError) -> str:
-    parts = []
-    for item in error.errors():
-        location = ".".join(str(p) for p in item["loc"]) or "(root)"
-        parts.append(f"{location}: {item['msg']}")
-    return "; ".join(parts)
 
 
 class _UniqueKeySafeLoader(yaml.SafeLoader):
@@ -64,7 +59,7 @@ def _load_file(path: Path, model: type[BaseModel]) -> BaseModel:
     try:
         return model.model_validate(data)
     except ValidationError as error:
-        raise ConfigError(f"{path.name}: {_describe(error)}") from None
+        raise ConfigError(f"{path.name}: {describe_errors(error)}") from None
 
 
 def load_config(config_dir: Path) -> AppConfig:

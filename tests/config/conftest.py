@@ -51,6 +51,19 @@ x:
   ssm_prefix: /reel-forge/x
 """
 
+PRODUCTION = """\
+voice:
+  provider: kokoro
+  voice: af_heart
+  speed: 1.0
+render:
+  fps: 30
+  width: 1080
+  height: 1920
+  scene_padding_ms: 350
+  min_scene_ms: 2000
+"""
+
 
 def write(directory: Path, name: str, text: str) -> None:
     (directory / name).write_text(text, encoding="utf-8")
@@ -64,4 +77,5 @@ def valid_config_dir(tmp_path: Path) -> Path:
     write(directory, "sources.yaml", SOURCES)
     write(directory, "topics.yaml", TOPICS)
     write(directory, "platforms.yaml", PLATFORMS)
+    write(directory, "production.yaml", PRODUCTION)
     return directory

@@ -1,0 +1,764 @@
+{
+  "$defs": {
+    "BrandProps": {
+      "additionalProperties": false,
+      "properties": {
+        "handle": {
+          "pattern": "^@[A-Za-z0-9._]{1,30}$",
+          "title": "Handle",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "palette": {
+          "$ref": "#/$defs/Palette"
+        },
+        "tagline": {
+          "maxLength": 80,
+          "title": "Tagline",
+          "type": "string"
+        },
+        "watermark_text": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Watermark Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "handle",
+        "tagline",
+        "watermark_text",
+        "palette"
+      ],
+      "title": "BrandProps",
+      "type": "object"
+    },
+    "CodeScene": {
+      "additionalProperties": false,
+      "properties": {
+        "highlight": {
+          "items": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "title": "Highlight",
+          "type": "array"
+        },
+        "id": {
+          "pattern": "^s[0-9]{1,2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "language": {
+          "enum": [
+            "bash",
+            "php",
+            "python",
+            "javascript",
+            "typescript",
+            "json",
+            "yaml",
+            "text"
+          ],
+          "title": "Language",
+          "type": "string"
+        },
+        "lines": {
+          "items": {
+            "maxLength": 34,
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "title": "Lines",
+          "type": "array"
+        },
+        "narration": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Narration",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "pattern": "^[a-z0-9-]{1,64}$",
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "template": {
+          "const": "code",
+          "title": "Template",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "narration",
+        "source_ids",
+        "template",
+        "title",
+        "language",
+        "lines"
+      ],
+      "title": "CodeScene",
+      "type": "object"
+    },
+    "CompareScene": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^s[0-9]{1,2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "left": {
+          "$ref": "#/$defs/CompareSide"
+        },
+        "narration": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Narration",
+          "type": "string"
+        },
+        "right": {
+          "$ref": "#/$defs/CompareSide"
+        },
+        "source_ids": {
+          "items": {
+            "pattern": "^[a-z0-9-]{1,64}$",
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "template": {
+          "const": "compare",
+          "title": "Template",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "narration",
+        "source_ids",
+        "template",
+        "title",
+        "left",
+        "right"
+      ],
+      "title": "CompareScene",
+      "type": "object"
+    },
+    "CompareSide": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "maxLength": 20,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "text": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "text"
+      ],
+      "title": "CompareSide",
+      "type": "object"
+    },
+    "HeadlineScene": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^s[0-9]{1,2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "narration": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Narration",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "pattern": "^[a-z0-9-]{1,64}$",
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "summary": {
+          "maxLength": 160,
+          "minLength": 1,
+          "title": "Summary",
+          "type": "string"
+        },
+        "template": {
+          "const": "headline",
+          "title": "Template",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 48,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "narration",
+        "source_ids",
+        "template",
+        "title",
+        "summary"
+      ],
+      "title": "HeadlineScene",
+      "type": "object"
+    },
+    "HookScene": {
+      "additionalProperties": false,
+      "properties": {
+        "accent": {
+          "anyOf": [
+            {
+              "maxLength": 20,
+              "minLength": 1,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Accent"
+        },
+        "headline": {
+          "maxLength": 60,
+          "minLength": 1,
+          "title": "Headline",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^s[0-9]{1,2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "kicker": {
+          "maxLength": 28,
+          "minLength": 1,
+          "title": "Kicker",
+          "type": "string"
+        },
+        "narration": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Narration",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "pattern": "^[a-z0-9-]{1,64}$",
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "template": {
+          "const": "hook",
+          "title": "Template",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "narration",
+        "source_ids",
+        "template",
+        "kicker",
+        "headline"
+      ],
+      "title": "HookScene",
+      "type": "object"
+    },
+    "IssueScene": {
+      "additionalProperties": false,
+      "properties": {
+        "icon": {
+          "enum": [
+            "alert",
+            "bug",
+            "clock",
+            "door",
+            "globe",
+            "key",
+            "lock",
+            "memory",
+            "server",
+            "shield"
+          ],
+          "title": "Icon",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^s[0-9]{1,2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "narration": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Narration",
+          "type": "string"
+        },
+        "points": {
+          "items": {
+            "maxLength": 60,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 3,
+          "minItems": 1,
+          "title": "Points",
+          "type": "array"
+        },
+        "source_ids": {
+          "items": {
+            "pattern": "^[a-z0-9-]{1,64}$",
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "tag": {
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "Tag",
+          "type": "string"
+        },
+        "template": {
+          "const": "issue",
+          "title": "Template",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 32,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "narration",
+        "source_ids",
+        "template",
+        "tag",
+        "title",
+        "points",
+        "icon"
+      ],
+      "title": "IssueScene",
+      "type": "object"
+    },
+    "ListScene": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^s[0-9]{1,2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "items": {
+          "items": {
+            "maxLength": 40,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "title": "Items",
+          "type": "array"
+        },
+        "narration": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Narration",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "pattern": "^[a-z0-9-]{1,64}$",
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "template": {
+          "const": "list",
+          "title": "Template",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "narration",
+        "source_ids",
+        "template",
+        "title",
+        "items"
+      ],
+      "title": "ListScene",
+      "type": "object"
+    },
+    "OutroScene": {
+      "additionalProperties": false,
+      "properties": {
+        "cta": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Cta",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^s[0-9]{1,2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "narration": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Narration",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "pattern": "^[a-z0-9-]{1,64}$",
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "template": {
+          "const": "outro",
+          "title": "Template",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "narration",
+        "source_ids",
+        "template",
+        "cta"
+      ],
+      "title": "OutroScene",
+      "type": "object"
+    },
+    "Palette": {
+      "additionalProperties": false,
+      "properties": {
+        "accent": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Accent",
+          "type": "string"
+        },
+        "alert": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Alert",
+          "type": "string"
+        },
+        "bg": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Bg",
+          "type": "string"
+        },
+        "line": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Line",
+          "type": "string"
+        },
+        "muted": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Muted",
+          "type": "string"
+        },
+        "panel": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Panel",
+          "type": "string"
+        },
+        "secondary": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Secondary",
+          "type": "string"
+        },
+        "text": {
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "bg",
+        "panel",
+        "line",
+        "text",
+        "muted",
+        "accent",
+        "alert",
+        "secondary"
+      ],
+      "title": "Palette",
+      "type": "object"
+    },
+    "RenderScene": {
+      "additionalProperties": false,
+      "properties": {
+        "audio_src": {
+          "pattern": "^audio/s[0-9]{1,2}\\.wav$",
+          "title": "Audio Src",
+          "type": "string"
+        },
+        "duration_frames": {
+          "minimum": 1,
+          "title": "Duration Frames",
+          "type": "integer"
+        },
+        "scene": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/HookScene"
+            },
+            {
+              "$ref": "#/$defs/HeadlineScene"
+            },
+            {
+              "$ref": "#/$defs/StatScene"
+            },
+            {
+              "$ref": "#/$defs/IssueScene"
+            },
+            {
+              "$ref": "#/$defs/ListScene"
+            },
+            {
+              "$ref": "#/$defs/CompareScene"
+            },
+            {
+              "$ref": "#/$defs/CodeScene"
+            },
+            {
+              "$ref": "#/$defs/StepsScene"
+            },
+            {
+              "$ref": "#/$defs/OutroScene"
+            }
+          ],
+          "title": "Scene"
+        },
+        "source_label": {
+          "maxLength": 80,
+          "title": "Source Label",
+          "type": "string"
+        }
+      },
+      "required": [
+        "scene",
+        "audio_src",
+        "duration_frames",
+        "source_label"
+      ],
+      "title": "RenderScene",
+      "type": "object"
+    },
+    "StatScene": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "maxLength": 100,
+          "minLength": 1,
+          "title": "Context",
+          "type": "string"
+        },
+        "id": {
+          "pattern": "^s[0-9]{1,2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "label": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Label",
+          "type": "string"
+        },
+        "narration": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Narration",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "pattern": "^[a-z0-9-]{1,64}$",
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "template": {
+          "const": "stat",
+          "title": "Template",
+          "type": "string"
+        },
+        "value": {
+          "maxLength": 12,
+          "minLength": 1,
+          "title": "Value",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "narration",
+        "source_ids",
+        "template",
+        "value",
+        "label",
+        "context"
+      ],
+      "title": "StatScene",
+      "type": "object"
+    },
+    "StepsScene": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^s[0-9]{1,2}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "narration": {
+          "maxLength": 400,
+          "minLength": 1,
+          "title": "Narration",
+          "type": "string"
+        },
+        "source_ids": {
+          "items": {
+            "pattern": "^[a-z0-9-]{1,64}$",
+            "type": "string"
+          },
+          "title": "Source Ids",
+          "type": "array"
+        },
+        "steps": {
+          "items": {
+            "maxLength": 50,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 4,
+          "minItems": 2,
+          "title": "Steps",
+          "type": "array"
+        },
+        "template": {
+          "const": "steps",
+          "title": "Template",
+          "type": "string"
+        },
+        "title": {
+          "maxLength": 40,
+          "minLength": 1,
+          "title": "Title",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "narration",
+        "source_ids",
+        "template",
+        "title",
+        "steps"
+      ],
+      "title": "StepsScene",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "brand": {
+      "$ref": "#/$defs/BrandProps"
+    },
+    "fps": {
+      "maximum": 60,
+      "minimum": 24,
+      "title": "Fps",
+      "type": "integer"
+    },
+    "height": {
+      "maximum": 4096,
+      "minimum": 360,
+      "title": "Height",
+      "type": "integer"
+    },
+    "scenes": {
+      "items": {
+        "$ref": "#/$defs/RenderScene"
+      },
+      "minItems": 1,
+      "title": "Scenes",
+      "type": "array"
+    },
+    "width": {
+      "maximum": 4096,
+      "minimum": 360,
+      "title": "Width",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "fps",
+    "width",
+    "height",
+    "brand",
+    "scenes"
+  ],
+  "title": "RenderProps",
+  "type": "object"
+}

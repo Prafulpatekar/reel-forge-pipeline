@@ -1,0 +1,27 @@
+{
+  "brand": {
+    "name": "Example Studio Explains Technology Today",
+    "handle": "@example.studio.explains.tech12",
+    "tagline": "Complex technology topics, explained clearly and simply in about sixty seconds!!",
+    "watermark_text": "@example.studio.explains.tech12 · reels!",
+    "palette": {
+      "bg": "#0A0E17",
+      "panel": "#131A2A",
+      "line": "#24304A",
+      "text": "#F5F7FB",
+      "muted": "#8D97AD",
+      "accent": "#FFB020",
+      "alert": "#FF4757",
+      "secondary": "#8892D6"
+    }
+  },
+  "scene": {
+    "id": "s1",
+    "template": "hook",
+    "narration": "Unpatched servers let attackers in, and no password is required.",
+    "source_ids": ["example-source"],
+    "kicker": "CRITICAL SECURITY ALERT 9.8!",
+    "headline": "Unauthenticated Vulnerabilities strike servers right now",
+    "accent": "Vulnerabilities"
+  }
+}

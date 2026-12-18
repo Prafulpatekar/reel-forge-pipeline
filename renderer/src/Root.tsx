@@ -1,17 +1,65 @@
 import React from 'react';
-import {AbsoluteFill, Composition} from 'remotion';
+import {Composition, Folder} from 'remotion';
+import {asRenderProps, fixtures, longWordFixtures} from './fixtures';
+import type {BrandProps, Scene} from './schema/render-props';
+import {validateRenderProps} from './schema/validate';
+import {TemplateScene} from './templates';
+import {BrandProvider} from './theme/BrandContext';
+import {Stage} from './theme/Stage';
+import {Reel, calculateReelMetadata} from './Reel';
 
-// Phase 0 placeholder so tooling has something to check. Phase 1 replaces it with the
-// scene templates and the data-driven Reel composition.
-const Placeholder: React.FC = () => <AbsoluteFill style={{backgroundColor: '#0A0E17'}} />;
+type PreviewProps = {brand: BrandProps; scene: Scene};
+
+const TemplatePreview: React.FC<PreviewProps> = ({brand, scene}) => (
+  <BrandProvider brand={brand}>
+    <Stage>
+      <TemplateScene scene={scene} />
+    </Stage>
+  </BrandProvider>
+);
+
+// Fixtures go through the same validation as a real render, so Studio never shows a scene the
+// schema would reject.
+const previews = Object.entries({...fixtures, ...longWordFixtures}).map(([name, fixture]) => {
+  const props = validateRenderProps(asRenderProps(fixture));
+  return {
+    id: `${name.charAt(0).toUpperCase()}${name.slice(1)}`,
+    props: {brand: props.brand, scene: props.scenes[0].scene},
+  };
+});
+
+// Placeholder props for Studio; real renders pass props.json with `--props`.
+const hookFixture = fixtures.hook;
+if (!hookFixture) {
+  throw new Error('Missing hook fixture');
+}
+const reelDefaults = {...validateRenderProps(asRenderProps(hookFixture))};
 
 export const RemotionRoot: React.FC = () => (
-  <Composition
-    id="Placeholder"
-    component={Placeholder}
-    width={1080}
-    height={1920}
-    fps={30}
-    durationInFrames={30}
-  />
+  <>
+    <Composition
+      id="Reel"
+      component={Reel}
+      defaultProps={reelDefaults}
+      calculateMetadata={calculateReelMetadata}
+      width={1080}
+      height={1920}
+      fps={30}
+      durationInFrames={150}
+    />
+    <Folder name="Templates">
+      {previews.map(({id, props}) => (
+        <Composition
+          key={id}
+          id={id}
+          component={TemplatePreview}
+          defaultProps={props}
+          width={1080}
+          height={1920}
+          fps={30}
+          durationInFrames={150}
+        />
+      ))}
+    </Folder>
+  </>
 );

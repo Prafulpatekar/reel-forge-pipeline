@@ -6,7 +6,7 @@ paths:
 # Remotion / TypeScript rules
 
 - Scenes are **fixed, tested templates** that take typed props. The LLM supplies data (scene JSON) only; it never writes or alters components.
-- Every template has a Zod schema for its props, and the reel's scene list is validated before render. Invalid input fails the render with a clear error.
+- Template props are validated against the generated JSON Schema (Ajv); types are generated from it; never hand-edit `render-props.ts`. The reel's scene list is validated before render. Invalid input fails the render with a clear error.
 - Durations come from measured audio: `calculateMetadata` computes each scene's frames from the audio length plus configured padding. No hardcoded per-story frame counts.
 - Text must fit: templates define max lengths per field and use auto-fit or line clamping. Long text is rejected at validation, not clipped silently on screen.
 - Keep content inside the safe area (top 170 px, bottom 300 px for platform UI), as in the existing `Stage` component.

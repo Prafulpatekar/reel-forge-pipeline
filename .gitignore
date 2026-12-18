@@ -37,3 +37,6 @@ out/
 # OS / editor
 .DS_Store
 Thumbs.db
+
+# Local agent workspaces (plans in progress, mockup server state)
+.superpowers/

@@ -2,6 +2,7 @@
   "name": "reel-forge-renderer",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "Remotion scene templates for reel-forge-pipeline.",
   "engines": {
     "node": ">=22.12"
@@ -11,21 +12,28 @@
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "gen:types": "json2ts -i src/schema/render-props.schema.json -o src/schema/render-props.ts",
+    "check:types": "node scripts/check-types.mjs",
+    "test": "vitest run"
   },
   "dependencies": {
-    "@remotion/cli": "^4.0.550",
-    "@remotion/google-fonts": "^4.0.550",
+    "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "4.0.550",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "remotion": "^4.0.550"
+    "remotion": "4.0.550"
   },
   "devDependencies": {
-    "@remotion/eslint-config-flat": "^4.0.550",
+    "@remotion/eslint-config-flat": "4.0.550",
     "@types/react": "^19.3.4",
     "eslint": "^9.39.5",
+    "json-schema-to-typescript": "16.0.0",
     "prettier": "^3.10.3",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "vitest": "5.1.2"
   },
   "overrides": {
     "@remotion/cli": {

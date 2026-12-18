@@ -1,0 +1,31 @@
+{
+  "brand": {
+    "name": "Example Studio Explains Technology Today",
+    "handle": "@example.studio.explains.tech12",
+    "tagline": "Complex technology topics, explained clearly and simply in about sixty seconds!!",
+    "watermark_text": "@example.studio.explains.tech12 · reels!",
+    "palette": {
+      "bg": "#0A0E17",
+      "panel": "#131A2A",
+      "line": "#24304A",
+      "text": "#F5F7FB",
+      "muted": "#8D97AD",
+      "accent": "#FFB020",
+      "alert": "#FF4757",
+      "secondary": "#8892D6"
+    }
+  },
+  "scene": {
+    "id": "s5",
+    "template": "list",
+    "narration": "If attackers get in, three things can happen.",
+    "source_ids": ["example-source"],
+    "title": "What attackers can do once they are in!!",
+    "items": [
+      "Steal customer records from the database",
+      "Plant hidden backdoors for later access!",
+      "Hijack the server to attack other sites!",
+      "Read secrets stored in config and logs!!"
+    ]
+  }
+}

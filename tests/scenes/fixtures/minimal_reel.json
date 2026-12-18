@@ -1,0 +1,27 @@
+{
+  "reel_id": "php-eol",
+  "title": "PHP 8.1 reaches end of life",
+  "sources": [
+    {
+      "id": "php-net",
+      "publisher": "PHP.net",
+      "title": "Supported Versions",
+      "url": "https://www.php.net/supported-versions.php",
+      "excerpts": [{"id": "e1", "text": "PHP 8.1 security support ends on 31 Dec 2025."}]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1", "template": "hook", "narration": "PHP 8.1 is about to lose security support.",
+      "source_ids": ["php-net"], "kicker": "HEADS UP", "headline": "PHP 8.1 is almost dead", "accent": "almost dead"
+    },
+    {
+      "id": "s2", "template": "headline", "narration": "Security fixes end on December thirty first.",
+      "source_ids": ["php-net"], "title": "Support ends", "summary": "Upgrade before security fixes stop."
+    },
+    {
+      "id": "s3", "template": "outro", "narration": "Follow for more.",
+      "source_ids": [], "cta": "Follow for more"
+    }
+  ]
+}

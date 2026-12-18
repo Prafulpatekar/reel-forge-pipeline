@@ -1,3 +1,3 @@
 import {config} from '@remotion/eslint-config-flat';
 
-export default config;
+export default [{ignores: ['src/schema/render-props.ts']}, ...config];

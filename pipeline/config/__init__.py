@@ -1,4 +1,4 @@
-"""Validated project configuration (brand, sources, topics, platforms)."""
+"""Validated project configuration (brand, sources, topics, platforms, production)."""
 
 from pipeline.config.loader import ConfigError, load_config
 from pipeline.config.models import (
@@ -7,10 +7,13 @@ from pipeline.config.models import (
     Palette,
     PlatformConfig,
     PlatformsConfig,
+    ProductionConfig,
+    RenderConfig,
     Source,
     SourcesConfig,
     Topic,
     TopicsConfig,
+    VoiceConfig,
     Watermark,
 )
 
@@ -21,10 +24,13 @@ __all__ = [
     "Palette",
     "PlatformConfig",
     "PlatformsConfig",
+    "ProductionConfig",
+    "RenderConfig",
     "Source",
     "SourcesConfig",
     "Topic",
     "TopicsConfig",
+    "VoiceConfig",
     "Watermark",
     "load_config",
 ]

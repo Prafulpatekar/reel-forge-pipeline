@@ -1,0 +1,200 @@
+{
+  "reel_id": "php2shell",
+  "title": "PHP2Shell: two critical unauthenticated RCE flaws in PHP",
+  "sources": [
+    {
+      "id": "cert-eu",
+      "publisher": "CERT-EU",
+      "title": "Security Advisory 2026-018: Critical Vulnerabilities in PHP",
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-018/",
+      "excerpts": [
+        {
+          "id": "e1",
+          "text": "The PHP team released the fixes today, 21 October 2026 at 13:30 UTC, in PHP versions 8.5.12, 8.4.27, 8.3.36 and 8.2.35 [4]. Both vulnerabilities can allow unauthenticated remote code execution."
+        },
+        {
+          "id": "e2",
+          "text": "The vulnerability CVE-2026-109618 (GHSA-w8hw-w9fx-j79w), with a CVSS score of 9.2, allows remote code execution through memory corruption during out-of-memory (OOM) handling [4,6]."
+        },
+        {
+          "id": "e3",
+          "text": "The vulnerability CVE-2026-109619 (GHSA-6wmf-4rv5-p3rp), with a CVSS score of 9.2, allows remote code execution through stale global state [4,7]. Internal state owned by a request can survive after its backing memory has been freed, for example after a fatal error. A later request handled by the same worker may use that stale state before normal initialisation resets it."
+        },
+        {
+          "id": "e4",
+          "text": "Every PHP installation that serves web requests is at risk, including PHP-FPM, Apache with mod_php, php-cgi, FrankenPHP and LiteSpeed. The PHP team considers mod_php the highest-risk setup. A demonstrated exploit shows that one unauthenticated request can trigger the attack before any application code runs [4]."
+        },
+        {
+          "id": "e5",
+          "text": "End-of-life versions (PHP 8.1 and older): Some distributions and LTS vendors provide backported fixes, so contact your vendor or upgrade to a supported version. Because of the severity, the PHP security team has also published minimal source backports for PHP 7.4, 8.0 and 8.1 for organisations that build from source or have no LTS vendor."
+        }
+      ]
+    },
+    {
+      "id": "datadog",
+      "publisher": "Datadog Security Labs",
+      "title": "PHP2Shell - Critical vulnerabilities in PHP (CVE-2026-109618, CVE-2026-109619): detection, analysis, and remediation",
+      "url": "https://securitylabs.datadoghq.com/articles/php2shell-critical-vulnerabilities-in-php/",
+      "excerpts": [
+        {
+          "id": "e1",
+          "text": "PHP disclosed two critical vulnerabilities, CVE-2026-109618 and CVE-2026-109619, each with a CVSS v4.0 score of 9.2. We independently reproduced them and confirmed that application-level authentication can't block an attack: PHP processes the malicious request before any application code runs."
+        },
+        {
+          "id": "e2",
+          "text": "AWS reported PHP2Shell exploitation attempts in the wild as early as October 17, 2026, four days before public disclosure and the release of patches."
+        },
+        {
+          "id": "e3",
+          "text": "On October 21, 2026, PHP released security updates for two critical remote code execution (RCE) vulnerabilities, CVE-2026-109618 and CVE-2026-109619."
+        },
+        {
+          "id": "e4",
+          "text": "CVE-2026-109618: After a memory allocation fails, PHP leaves invalid data behind for its cleanup routine to process."
+        },
+        {
+          "id": "e5",
+          "text": "CVE-2026-109619: A PHP worker can reuse stale state from a previous request."
+        }
+      ]
+    },
+    {
+      "id": "the-hacker-news",
+      "publisher": "The Hacker News",
+      "title": "PHP Issues Emergency Patches for Two Critical PHP2Shell RCE Flaws as Exploit Attempts Emerge",
+      "url": "https://thehackernews.com/2026/10/php-issues-emergency-patches-for-two.html",
+      "excerpts": [
+        {
+          "id": "e1",
+          "text": "The flaws, together called PHP2Shell, sit in the PHP runtime, not in any application, so a site is exposed even when its own code is secure."
+        },
+        {
+          "id": "e2",
+          "text": "Both flaws are rated 9.2 on the CVSS v4.0 scale and carry the identifiers CVE-2026-109618 and CVE-2026-109619."
+        },
+        {
+          "id": "e3",
+          "text": "Update the PHP runtime that serves web requests, then restart Apache, PHP-FPM, and any long-running PHP workers."
+        },
+        {
+          "id": "e4",
+          "text": "No source has confirmed a successful break-in."
+        },
+        {
+          "id": "e5",
+          "text": "watchTowr, which earlier in the day reported seeing none, said in a new advisory at 14:19 UTC on October 21 that it is observing \"active exploitation attempts\" of both CVE-2026-109618 and CVE-2026-109619."
+        }
+      ]
+    },
+    {
+      "id": "rapid7",
+      "publisher": "Rapid7",
+      "title": "CVE-2026-109618 and CVE-2026-109619: Critical Unauthenticated Remote Code Execution in PHP",
+      "url": "https://www.rapid7.com/blog/post/etr-cve-2026-109618-and-cve-2026-109619-critical-unauthenticated-remote-code-execution-in-php/",
+      "excerpts": [
+        {
+          "id": "e1",
+          "text": "CVE-2026-109618 can corrupt memory during out-of-memory (OOM) handling, while CVE-2026-109619 is a use-after-free flaw involving state retained between requests. Both have a CVSSv4 score of 9.2 and both can allow for unauthenticated remote code execution (RCE) with the web worker's privileges."
+        },
+        {
+          "id": "e2",
+          "text": "Rapid7 has not observed exploitation in the wild, though there are multiple reports of exploitation attempts, which is expected for a vulnerability of this profile."
+        },
+        {
+          "id": "e3",
+          "text": "On October 26, 2026, CVE-2026-109618 and CVE-2026-109619 were added to the U.S. Cybersecurity and Infrastructure Security Agency's (CISA) list of known exploited vulnerabilities (KEV), based on evidence of active exploitation."
+        },
+        {
+          "id": "e4",
+          "text": "PHP 8.1 and older no longer receive routine upstream updates. For this incident, PHP has supplied limited source backports for PHP 7.4, 8.0, and 8.1."
+        },
+        {
+          "id": "e5",
+          "text": "Multiple public proof-of-concept (PoC) exploits for CVE-2026-109618 and CVE-2026-109619 are now available."
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "template": "hook",
+      "narration": "In October, two flaws in PHP itself let a stranger run code on a web server, no password needed. Both were rated critical.",
+      "source_ids": [
+        "cert-eu",
+        "datadog"
+      ],
+      "kicker": "CRITICAL · RATED 9.2",
+      "headline": "A stranger could run code on your server",
+      "accent": "your server"
+    },
+    {
+      "id": "s2",
+      "template": "headline",
+      "narration": "Nicknamed PHP2Shell, the bugs lived inside PHP, not in any website's code. So even a well-built site was exposed until PHP shipped fixes on October 21, 2026.",
+      "source_ids": [
+        "datadog",
+        "the-hacker-news"
+      ],
+      "title": "PHP2Shell: the bug was in PHP itself",
+      "summary": "Not in any website's code. Even a well-built site was exposed until the fix on October 21, 2026."
+    },
+    {
+      "id": "s3",
+      "template": "compare",
+      "narration": "Think of your login page as the front door. This attack strikes before anyone checks the door, and every server running PHP for the web was at risk.",
+      "source_ids": [
+        "cert-eu",
+        "datadog"
+      ],
+      "title": "Why it matters",
+      "left": {
+        "label": "Normal visitor",
+        "text": "Has to get past your login page first"
+      },
+      "right": {
+        "label": "This attack",
+        "text": "Strikes before your site's code even runs"
+      }
+    },
+    {
+      "id": "s4",
+      "template": "steps",
+      "narration": "Now attack code is public, exploit attempts have been reported, and the US agency CISA lists both flaws as known exploited.",
+      "source_ids": [
+        "datadog",
+        "rapid7"
+      ],
+      "title": "What's happening now",
+      "steps": [
+        "Public exploit code is out",
+        "Exploit attempts reported in the wild",
+        "CISA lists both as known exploited"
+      ]
+    },
+    {
+      "id": "s5",
+      "template": "steps",
+      "narration": "So if you run PHP, update to the latest patch for your version and restart it. On an old version, ask your vendor or upgrade.",
+      "source_ids": [
+        "cert-eu",
+        "the-hacker-news"
+      ],
+      "title": "What to do",
+      "steps": [
+        "Update to 8.5.12, 8.4.27, 8.3.36 or 8.2.35",
+        "8.1 and older: backports or upgrade",
+        "Restart PHP after updating"
+      ]
+    },
+    {
+      "id": "s6",
+      "template": "outro",
+      "narration": "Patch PHP today. Follow for more.",
+      "source_ids": [
+        "cert-eu"
+      ],
+      "cta": "Patch PHP today."
+    }
+  ]
+}

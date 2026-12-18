@@ -50,7 +50,7 @@ Production is automated; **a human keeps control** of topic choice, revisions an
 |---|---|
 | Language | English |
 | Voice | Kokoro `af_heart` (free, American accent). Provider configurable; Sarvam Bulbul an optional later switch for an Indian accent |
-| LLM | Claude on Amazon Bedrock: Haiku 5.5 for ranking and captions; Sonnet 5.5 for scripts, scene JSON and fact-check warnings |
+| LLM | Claude via the Anthropic API directly (not Bedrock; decided 19 Dec 2026): Sonnet 5.5 (`claude-sonnet-5-5`) for scripts, scene JSON and fact-check warnings; Haiku 5.5 (`claude-haiku-5-5`) for ranking and captions. Model IDs live in config |
 | Video | Remotion with fixed, tested scene templates; the LLM fills in data only |
 | Review | Telegram bot |
 | Spend | As low as possible for the first iteration |
@@ -90,6 +90,14 @@ EventBridge (daily) ─► Discovery Lambda ─► Haiku ranking ─► Telegram
 - **FR-6** Sonnet writes the narration script and the scene JSON from the selected sources only.
 - **FR-7** Every claim in the script lists the source excerpt IDs that support it. Claims without evidence are rejected.
 - **FR-8** Scene JSON names a template type from the template catalogue (§6) and supplies only that template's typed fields. It is validated against the schema; invalid output gets one retry with the error, then the step fails and the owner is notified.
+- **FR-8a** **Script style (owner decision, 19 Dec 2026, after reviewing the PHP2Shell reel):** a reel is told as a plain-language story, not a technical walkthrough.
+  - Arc: hook with the stakes, what happened, who is affected and how, what is happening now, what to do, outro.
+  - Plain language: jargon is explained with an everyday comparison or dropped.
+  - No CVE IDs or long digit strings are spoken; they appear on screen only, if at all.
+  - Total 45 to 60 s, about 100 to 130 spoken words, usually 6 to 7 scenes.
+  - Facts are still verbatim-checked against the cited excerpts (§5.3).
+  - Reference reel: `examples/php2shell/reel.json` (v4, 53.5 s).
+  - Template fields must fit the screen: a single word longer than 32 characters in a hook headline or outro call to action is rejected at validation.
 - **FR-9** Scripts use facts and links from sources, never copied article text (short attributed quotes only).
 
 ### 5.3 Fact check (in code)
@@ -142,7 +150,7 @@ EventBridge (daily) ─► Discovery Lambda ─► Haiku ranking ─► Telegram
 
 ## 6. Scene template catalogue (initial)
 
-These are derived from the existing PHP reel (Hook, What happened, Bug 1, Bug 2, Why serious, Attackers, Impact, Outro), generalised so any story can use them. Every template takes typed props with length limits, and its duration comes from audio.
+These are derived from the existing PHP reel (Hook, What happened, Bug 1, Bug 2, Why serious, Attackers, Impact, Outro), generalised so any story can use them. Every template takes typed props with length limits, and its duration comes from audio. Narration follows the story style in FR-8a; templates show the key point of each story beat, not a technical transcript.
 
 | Template | Purpose | Key fields |
 |---|---|---|
@@ -158,7 +166,7 @@ These are derived from the existing PHP reel (Hook, What happened, Bug 1, Bug 2,
 
 Every scene also shows the watermark, plus a small source tag where relevant. The catalogue grows by adding tested templates, never by letting the LLM write components. A learning-explainer template set comes later.
 
-**On-screen captions** (word-by-word subtitles) are an open decision (§11). Templates leave room for a caption track in the bottom safe area.
+**On-screen captions** (word-by-word subtitles) are off (decision D1, §11): narration only. Templates leave room for a caption track in the bottom safe area.
 
 ## 7. Data model (DynamoDB, single table)
 
@@ -180,7 +188,7 @@ Every scene also shows the watermark, plus a small source tag where relevant. Th
 | Scheduling | EventBridge Scheduler | Daily discovery, requested publish times |
 | Backend | Lambda (Python 3.14; confirm it is a fully supported Lambda runtime before Phase 4) | Fetching, callbacks, API calls |
 | Orchestration | Step Functions | Pipeline, retries, waiting for approval (task token) |
-| LLM | Bedrock: Claude Haiku 5.5, Sonnet 5.5 | Ranking, scripts, scene plans, captions |
+| LLM | Anthropic API (official `anthropic` Python SDK): Claude Sonnet 5.5, Haiku 5.5 | Ranking, scripts, scene plans, captions |
 | Voice | Kokoro `af_heart` | Narration; local first |
 | Rendering | Remotion, later Remotion Lambda | Video, animation, audio mix |
 | Storage | S3 | Audio, previews, approved media |
@@ -197,7 +205,7 @@ Every scene also shows the watermark, plus a small source tag where relevant. Th
 
 ```
 config/            brand.yaml, sources.yaml, topics.yaml, platforms.yaml, prompts/
-pipeline/          Python package: core (pure logic), adapters (bedrock, telegram, s3, dynamo), voice/, publishers/, handlers/ (Lambda entry points)
+pipeline/          Python package: core (pure logic), adapters (anthropic, telegram, s3, dynamo), voice/, publishers/, handlers/ (Lambda entry points)
 renderer/          Remotion project: templates/, schema (Zod), compositions, fixtures/
 infra/             Terraform modules and environments
 docs/              PRD, plans, decisions
@@ -218,19 +226,19 @@ tests/             Python tests (unit, contract); renderer tests live in rendere
 
 | Item | Estimate |
 |---|---|
-| Bedrock (Claude) | USD 5-10 |
+| Anthropic API (Claude) | USD 5-10 |
 | Remotion Lambda | USD 2-6 (a guess; benchmark first) |
 | Other AWS | USD 1-3 |
 | Kokoro | No per-character fee (local) |
 | Telegram and platform APIs | No standard per-post fee found; verify each, especially X |
 
-Pricing basis (global endpoint, third-party summaries, **verify on AWS pricing page**): Sonnet 5.5 is $2 / $10 per million input / output tokens, and Haiku 5.5 is $0.10 / $0.50. Regional endpoints cost about 10% more.
+Pricing basis (Anthropic API list prices, **verify on the Anthropic pricing page**): Sonnet 5.5 is $2 / $10 per million input / output tokens, and Haiku 5.5 is $0.10 / $0.50 (up to 100K-token prompts). Billing is prepaid credits on the Claude Console, separate from AWS and from any claude.ai subscription; set a monthly spend limit on the workspace.
 
 ## 11. Open decisions
 
 | # | Decision | Default until decided |
 |---|---|---|
-| D1 | On-screen captions on or off | Off; templates reserve space |
+| D1 | ~~On-screen captions on or off~~ **Decided 19 Dec 2026:** off; narration only | Templates keep the reserved space so captions can be added later |
 | D2 | ~~Brand name, handle, watermark~~ **Decided 18 Dec 2026:** Bytes Explained, `@bytesexplained.ai`, `>b_` terminal logo | In `config/brand.yaml`; watermark is the handle as text until an image exists |
 | D3 | Platform order beyond Instagram | YouTube Shorts → Threads → X |
 | D4 | Final repository name | `reel-forge-pipeline` |
@@ -240,7 +248,7 @@ Pricing basis (global endpoint, third-party summaries, **verify on AWS pricing p
 
 - [ ] Remotion license: confirm eligibility for automated rendering (pricing page); paid licensing may exceed budget.
 - [ ] Lambda concurrency quota on the AWS account; request an increase if needed for Remotion Lambda.
-- [ ] Bedrock: enable Claude Haiku and Sonnet in the chosen region.
+- [ ] Anthropic API: Claude Console account (separate from a claude.ai subscription), billing with a small credit top-up, a dedicated workspace with a monthly spend limit, and an API key for that workspace. The key goes into SSM SecureString (Phase 4); locally, use `ant auth login` or an `ANTHROPIC_API_KEY` set outside the repo.
 - [ ] Instagram: professional account, required permissions, app review status.
 - [ ] Employment contract: outside-work and IP clauses before monetising.
 - [ ] Use the personal AWS account, not a work account. Root MFA on, plus a USD 20 budget alert.

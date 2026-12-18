@@ -21,7 +21,7 @@
 ## Testing
 
 - Test-first for logic: fact check, schema validation, state transitions, idempotency, callback auth, publisher contracts, scene timing.
-- Unit tests must not touch the network or AWS. Use fakes for `VoiceProvider`, `Publisher`, Bedrock client and Telegram client.
+- Unit tests must not touch the network or AWS. Use fakes for `VoiceProvider`, `Publisher`, Anthropic API client and Telegram client.
 - Each scene template has a Remotion Studio composition fed by a fixture JSON, so it can be checked visually; add a render smoke test in CI for at least one full reel at low resolution.
 - A bug fix starts with a test that reproduces the bug.
 

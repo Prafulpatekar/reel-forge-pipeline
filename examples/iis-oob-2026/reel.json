@@ -1,0 +1,142 @@
+{
+  "reel_id": "iis-oob-2026",
+  "title": "IIS out-of-band update: actively exploited flaw CVE-2026-105519",
+  "sources": [
+    {
+      "id": "msrc",
+      "publisher": "Microsoft Security Response Center",
+      "title": "Customer guidance for the out-of-band IIS security update (CVE-2026-105519)",
+      "url": "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519",
+      "excerpts": [
+        {
+          "id": "e1",
+          "text": "Microsoft rates this vulnerability Critical, and we are aware of active exploitation."
+        },
+        {
+          "id": "e2",
+          "text": "CVE-2026-105519 could allow an unauthenticated attacker to bypass certain application access restrictions in applications that use ASP.NET Forms authentication or URL-based authorization."
+        },
+        {
+          "id": "e3",
+          "text": "Start with internet-facing IIS servers and systems hosting sensitive or business-critical applications"
+        },
+        {
+          "id": "e4",
+          "text": "Restarting IIS or recycling application pools isn't enough; the server isn't protected until the restart completes."
+        },
+        {
+          "id": "e5",
+          "text": "December 10, 2026: Information published."
+        }
+      ]
+    },
+    {
+      "id": "the-hacker-news",
+      "publisher": "The Hacker News",
+      "title": "Microsoft Issues Emergency Patch for Another Actively Exploited IIS RCE Vulnerability",
+      "url": "https://thehackernews.com/2026/12/microsoft-releases-emergency-patch-for.html",
+      "excerpts": [
+        {
+          "id": "e1",
+          "text": "Microsoft has released an out-of-band security update for a critical vulnerability affecting Internet Information Services (IIS) that has been exploited in the wild."
+        },
+        {
+          "id": "e2",
+          "text": "The vulnerability, CVE-2026-105519 (CVSS score: 8.1), is a case of remote code execution arising from improper resolution of path equivalence."
+        },
+        {
+          "id": "e3",
+          "text": "\"Successful exploitation requires an affected application to use ASP.NET Forms authentication and configuration-based access restrictions on a protected endpoint,\" Microsoft said in an advisory. \"These administrator-controlled settings are not present in every deployment.\""
+        },
+        {
+          "id": "e4",
+          "text": "The Windows makers said an unauthenticated attacker could exploit this vulnerability without user interaction by sending a specially crafted network request to an affected IIS application."
+        },
+        {
+          "id": "e5",
+          "text": "The development has prompted the U.S. Cybersecurity and Infrastructure Security Agency (CISA) to add the flaw to its Known Exploited Vulnerabilities ( KEV ) catalog, requiring Federal Civilian Executive Branch (FCEB) agencies to apply the fixes by December 13, 2026."
+        }
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "s1",
+      "template": "hook",
+      "narration": "Microsoft just shipped an extra fix for its web server software, because attackers are already using the flaw.",
+      "source_ids": [
+        "msrc",
+        "the-hacker-news"
+      ],
+      "kicker": "CRITICAL · CVE-2026-105519",
+      "headline": "Attackers are using a hole in Microsoft's web server",
+      "accent": "a hole"
+    },
+    {
+      "id": "s2",
+      "template": "headline",
+      "narration": "The software is called IIS, the program that serves websites. On December 10, Microsoft patched a flaw that lets outsiders slip past a site's access checks.",
+      "source_ids": [
+        "msrc",
+        "the-hacker-news"
+      ],
+      "title": "A flaw in IIS, the web server",
+      "summary": "Microsoft published the fix on December 10, 2026, outside its usual schedule."
+    },
+    {
+      "id": "s3",
+      "template": "issue",
+      "narration": "Not every server is exposed. It takes a certain login setup. If that's yours, a stranger could walk past the lock without a password.",
+      "source_ids": [
+        "msrc",
+        "the-hacker-news"
+      ],
+      "tag": "WHO IS AT RISK",
+      "title": "Sites with a login wall",
+      "points": [
+        "Apps using ASP.NET Forms login",
+        "Pages locked down in settings",
+        "Not every server is set up this way"
+      ],
+      "icon": "lock"
+    },
+    {
+      "id": "s4",
+      "template": "steps",
+      "narration": "And it's not just theory. Microsoft says it is aware of active exploitation, and the US agency CISA lists the flaw as known exploited.",
+      "source_ids": [
+        "msrc",
+        "the-hacker-news"
+      ],
+      "title": "What's happening now",
+      "steps": [
+        "Microsoft: active exploitation",
+        "CISA lists it as known exploited",
+        "Federal deadline: December 13, 2026"
+      ]
+    },
+    {
+      "id": "s5",
+      "template": "steps",
+      "narration": "So install the update, then restart the machine. Restarting just the website isn't enough. Start with servers facing the internet.",
+      "source_ids": [
+        "msrc"
+      ],
+      "title": "What to do",
+      "steps": [
+        "Install Microsoft's IIS update",
+        "Restart each server fully",
+        "Internet-facing servers first"
+      ]
+    },
+    {
+      "id": "s6",
+      "template": "outro",
+      "narration": "Patch IIS today. Follow for more.",
+      "source_ids": [
+        "msrc"
+      ],
+      "cta": "Patch IIS today."
+    }
+  ]
+}

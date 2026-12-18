@@ -1,0 +1,32 @@
+{
+  "brand": {
+    "name": "Example Studio Explains Technology Today",
+    "handle": "@example.studio.explains.tech12",
+    "tagline": "Complex technology topics, explained clearly and simply in about sixty seconds!!",
+    "watermark_text": "@example.studio.explains.tech12 · reels!",
+    "palette": {
+      "bg": "#0A0E17",
+      "panel": "#131A2A",
+      "line": "#24304A",
+      "text": "#F5F7FB",
+      "muted": "#8D97AD",
+      "accent": "#FFB020",
+      "alert": "#FF4757",
+      "secondary": "#8892D6"
+    }
+  },
+  "scene": {
+    "id": "s4",
+    "template": "issue",
+    "narration": "The first bug corrupts memory when a request hits the limit.",
+    "source_ids": ["example-source"],
+    "tag": "BUG 1 · CVE-2026-109618 · CVSS 9",
+    "title": "Memory limit cuts requests short",
+    "points": [
+      "A request that hits the memory limit is cut off mid-setup!!!",
+      "The half-built object is still treated as fully ready to go.",
+      "Attackers shape the leftover memory to run their own code!!!"
+    ],
+    "icon": "memory"
+  }
+}

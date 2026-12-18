@@ -1,3 +1,5 @@
 node_modules
 out
 package-lock.json
+src/schema/render-props.ts
+src/schema/render-props.schema.json

@@ -19,3 +19,5 @@ def test_repo_config_is_valid() -> None:
     }
     assert cfg.platforms.instagram.enabled
     assert not cfg.platforms.x.enabled
+    assert cfg.production.voice.voice == "af_heart"
+    assert cfg.production.render.fps == 30

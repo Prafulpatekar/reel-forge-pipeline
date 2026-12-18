@@ -4,7 +4,7 @@ import pytest
 from pydantic import ValidationError
 
 from pipeline.config import ConfigError, load_config
-from tests.config.conftest import BRAND, SOURCES, TOPICS, write
+from tests.config.conftest import BRAND, PRODUCTION, SOURCES, TOPICS, write
 
 
 def test_valid_config_loads(valid_config_dir: Path) -> None:
@@ -141,4 +141,31 @@ def test_utf16_file_is_accepted(valid_config_dir: Path) -> None:
 def test_feed_url_with_credentials_rejected(valid_config_dir: Path) -> None:
     write(valid_config_dir, "sources.yaml", SOURCES.replace("https://", "https://user:pw@"))
     with pytest.raises(ConfigError, match="credentials"):
+        load_config(valid_config_dir)
+
+
+def test_production_loads(valid_config_dir: Path) -> None:
+    production = load_config(valid_config_dir).production
+    assert production.voice.provider == "kokoro"
+    assert production.voice.voice == "af_heart"
+    assert production.voice.speed == 1.0
+    assert production.render.fps == 30
+    assert (production.render.width, production.render.height) == (1080, 1920)
+    assert production.render.scene_padding_ms == 350
+    assert production.render.min_scene_ms == 2000
+
+
+def test_voice_speed_out_of_range_rejected(valid_config_dir: Path) -> None:
+    write(valid_config_dir, "production.yaml", PRODUCTION.replace("speed: 1.0", "speed: 3.0"))
+    with pytest.raises(ConfigError, match="speed"):
+        load_config(valid_config_dir)
+
+
+def test_unknown_voice_provider_rejected(valid_config_dir: Path) -> None:
+    write(
+        valid_config_dir,
+        "production.yaml",
+        PRODUCTION.replace("provider: kokoro", "provider: sarvam"),
+    )
+    with pytest.raises(ConfigError, match="provider"):
         load_config(valid_config_dir)

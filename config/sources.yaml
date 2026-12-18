@@ -1,0 +1,23 @@
+# Feeds the discovery step may fetch. Only https, and only hosts in allowed_hosts.
+# SAMPLE SOURCES: verify each feed URL and its terms of use in Phase 6.
+sources:
+  - id: php-news
+    name: PHP.net news
+    feed_url: https://www.php.net/feed.atom
+    allowed_hosts: [www.php.net]
+    topics: [security, backend]
+  - id: github-blog
+    name: The GitHub Blog
+    feed_url: https://github.blog/feed/
+    allowed_hosts: [github.blog]
+    topics: [backend, ai-ml]
+  - id: aws-ml-blog
+    name: AWS Machine Learning Blog
+    feed_url: https://aws.amazon.com/blogs/machine-learning/feed/
+    allowed_hosts: [aws.amazon.com]
+    topics: [ai-ml, rag, agentic]
+  - id: cisa-advisories
+    name: CISA Cybersecurity Advisories
+    feed_url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+    allowed_hosts: [www.cisa.gov]
+    topics: [security]

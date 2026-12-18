@@ -128,6 +128,7 @@ EventBridge (daily) ─► Discovery Lambda ─► Haiku ranking ─► Telegram
 - **FR-29** Source URLs go in the caption or first comment. Instagram captions are not clickable, so the bio link is also used.
 - **FR-30** Publish results are recorded per platform with idempotency key `(version_id, platform)`. A retry never double-posts.
 - **FR-31** Instagram needs a professional account, the right permissions and a URL Meta can fetch: a short-lived presigned S3 URL.
+- **FR-31a** The Instagram token is a non-expiring **System User token** (Facebook login, so calls go to `graph.facebook.com`). Required scopes: `instagram_basic`, `instagram_content_publish`, `instagram_manage_comments`. It also carries `instagram_manage_messages`, which Meta's configuration makes mandatory and we never use. The publisher therefore enforces an endpoint allowlist, sends `appsecret_proof` on every call, and is the only component that can read the token (see security rules §9).
 
 ### 5.8 Retention and cleanup
 
@@ -230,7 +231,7 @@ Pricing basis (global endpoint, third-party summaries, **verify on AWS pricing p
 | # | Decision | Default until decided |
 |---|---|---|
 | D1 | On-screen captions on or off | Off; templates reserve space |
-| D2 | Brand name, handle, watermark | Placeholders in `config/brand.yaml` |
+| D2 | ~~Brand name, handle, watermark~~ **Decided 18 Dec 2026:** Bytes Explained, `@bytesexplained.ai`, `>b_` terminal logo | In `config/brand.yaml`; watermark is the handle as text until an image exists |
 | D3 | Platform order beyond Instagram | YouTube Shorts → Threads → X |
 | D4 | Final repository name | `reel-forge-pipeline` |
 | D5 | Retention period for temporary media | 14 days after publication |
@@ -248,7 +249,7 @@ Pricing basis (global endpoint, third-party summaries, **verify on AWS pricing p
 
 - Remotion project `php-alert-video` (in `Downloads/files.zip`): 8 bespoke scenes, a shared theme (`shared.tsx`: palette, `Stage`, `Panel`, `Chip`, `Appear`), and the Inter and JetBrains Mono fonts. It is refactored into the template catalogue (§6). The personal brand text in `Outro.tsx` and the `HANDLE` constant are replaced by brand config.
 - Rendered reference: `php-alert-hinglish.mp4`.
-- `voiceover_script.md` (Hinglish script and caption for the PHP RCE reel): **not yet located**. It is needed to write the English reference script.
+- `voiceover_script.md`: **not available**. Phase 1 writes the English PHP reference script from the original sources (the PHP security advisories), using the existing MP4 as the guide for scenes and pacing.
 
 ## 14. Success criteria
 

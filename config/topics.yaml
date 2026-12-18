@@ -1,0 +1,20 @@
+# Topics used to rank stories. Ids are referenced from sources.yaml.
+topics:
+  - id: ai-ml
+    label: AI / ML launches
+    keywords: [model release, LLM, benchmark, open weights, inference]
+  - id: backend
+    label: Backend engineering
+    keywords: [database, API, performance, runtime release, framework]
+  - id: security
+    label: Security
+    keywords: [CVE, vulnerability, exploit, patch, advisory, RCE]
+  - id: agentic
+    label: Agentic workflows
+    keywords: [AI agent, tool use, MCP, multi-agent, automation]
+  - id: rag
+    label: RAG
+    keywords: [retrieval, vector database, embeddings, grounding]
+  - id: system-design
+    label: System design
+    keywords: [architecture, scalability, distributed systems, caching, outage]

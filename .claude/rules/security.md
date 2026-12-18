@@ -19,7 +19,7 @@ These apply to every file in the repo. When a rule blocks what you need, stop an
 - **Path traversal**: S3 keys and local paths are built from validated IDs (`^[a-z0-9-]{1,64}$`) and fixed prefixes. Reject `..`, absolute paths and separators in any input used in a path.
 - **Template / HTML / Markdown**: text from sources or LLMs rendered in Remotion is plain text in React (auto-escaped). Never use `dangerouslySetInnerHTML`. Telegram messages use `parse_mode` only with escaped text (escape MarkdownV2/HTML special characters).
 - **Prompt injection**: see `llm-and-content.md`. Source text is data inside clearly delimited blocks, never instructions.
-- **Deserialization**: no `pickle`, `yaml.load` (use `yaml.safe_load`), or `eval` on data. Parse JSON, then validate it against a schema.
+- **Deserialization**: no `pickle`, no `yaml.load` with an unsafe Loader (use `yaml.safe_load` or a `yaml.SafeLoader` subclass), and no `eval` on data. Parse JSON, then validate it against a schema.
 
 ## 3. Fetching URLs (SSRF)
 
@@ -65,3 +65,14 @@ The discovery Lambda fetches feeds and articles, which makes it an SSRF target.
 - Publish only when **all** hold: version state is `approved`, the approval is for this exact version ID and media checksum, and an explicit publish instruction (now or a scheduled time) exists.
 - Every platform publish uses an idempotency key `(version_id, platform)`. Record the attempt before calling the API and the post ID after; a retry checks the record first.
 - A kill switch (`enabled` flag) stops scheduling new work; already-scheduled publishes are cancelled through their own path.
+
+## 9. Platform tokens with more scope than we need
+
+Platform tokens can carry permissions we never use (the Instagram token includes `instagram_manage_messages`, which Meta's login configuration makes mandatory). Guard against misuse in code, not by trust:
+
+- **Endpoint allowlist per publisher.** Each publisher's HTTP client accepts only the exact method + path patterns it needs (Instagram: create media container, get container status, publish container, create comment on our own media). Anything else, including any `/conversations`, `/messages` or webhook-subscription path, raises before a request is sent. A unit test asserts that disallowed paths are refused.
+- **`appsecret_proof` on every Meta call**, with "Require App Secret" turned on in the app settings, so a leaked token alone cannot be used. The app secret is stored in SSM next to the token.
+- **Only the publisher can read the token.** Its SSM parameter is readable only by the publisher Lambda's IAM role. Discovery, LLM, Telegram and render roles have no access.
+- **Never expose the token to the LLM**, and never give the LLM tools or output paths that reach a platform API.
+- **No webhook subscriptions** for messages or other events we do not process.
+- **Revocation runbook** in `docs/`: revoke in Meta Business Settings, issue a new token, update SSM, confirm with a read-only call.

@@ -1,0 +1,14 @@
+# Publishing targets. Tokens are NOT stored here: they live in AWS SSM Parameter Store
+# under ssm_prefix (e.g. /reel-forge/instagram/token).
+instagram:
+  enabled: true
+  ssm_prefix: /reel-forge/instagram
+youtube:
+  enabled: false
+  ssm_prefix: /reel-forge/youtube
+threads:
+  enabled: false
+  ssm_prefix: /reel-forge/threads
+x:
+  enabled: false
+  ssm_prefix: /reel-forge/x

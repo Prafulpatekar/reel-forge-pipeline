@@ -1,0 +1,41 @@
+{
+  "name": "reel-forge-renderer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Remotion scene templates for reel-forge-pipeline.",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.550",
+    "@remotion/google-fonts": "^4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "^4.0.550",
+    "@types/react": "^19.3.4",
+    "eslint": "^9.39.5",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@remotion/cli": {
+      "semver": "7.8.6"
+    },
+    "@remotion/studio": {
+      "semver": "7.8.6"
+    },
+    "@remotion/studio-server": {
+      "semver": "7.8.6"
+    }
+  }
+}

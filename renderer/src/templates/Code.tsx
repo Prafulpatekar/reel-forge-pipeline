@@ -11,15 +11,13 @@ import {Heading} from './Heading';
 const FIRST_LINE = 16;
 
 // Panel and row geometry. The text row is what is left of the 920 px panel after its padding and
-// border and the row's highlight bar and padding: 822 px, which holds 34 mono characters at
-// 40 px, the schema's per-line maximum. Lines never wrap.
+// the row's highlight bar and padding: 828 px, which holds 34 mono characters at 40 px, the
+// schema's per-line maximum. Lines never wrap.
 const PANEL_PADDING = 28;
-const PANEL_BORDER = 3;
 const BAR_WIDTH = 8;
 const ROW_PADDING_LEFT = 20;
 const ROW_PADDING_RIGHT = 8;
-const CODE_ROW_WIDTH =
-  920 - 2 * (PANEL_PADDING + PANEL_BORDER) - BAR_WIDTH - ROW_PADDING_LEFT - ROW_PADDING_RIGHT;
+const CODE_ROW_WIDTH = 920 - 2 * PANEL_PADDING - BAR_WIDTH - ROW_PADDING_LEFT - ROW_PADDING_RIGHT;
 const LINE_GAP = 4;
 
 // Palette colours are validated #RRGGBB, so an alpha byte can be appended.
@@ -40,25 +38,19 @@ export const Code: React.FC<{scene: CodeScene}> = ({scene}) => {
     <>
       <Heading text={scene.title} fit={{largest: 88, smallest: 72, shortAt: 16, longAt: 40}} />
       <Appear start={8} style={{marginTop: 36}}>
-        <Panel style={{padding: PANEL_PADDING, textAlign: 'left'}}>
-          <div style={{display: 'flex', alignItems: 'center', gap: 12, marginBottom: 18}}>
-            {(['alert', 'accent', 'secondary'] as const).map((role) => (
-              <div
-                key={role}
-                style={{width: 20, height: 20, borderRadius: 999, background: palette[role]}}
-              />
-            ))}
-            <div
-              style={{
-                marginLeft: 'auto',
-                fontFamily: MONO,
-                fontWeight: 500,
-                fontSize: 40,
-                color: palette.muted,
-              }}
-            >
-              {scene.language}
-            </div>
+        <Panel style={{padding: PANEL_PADDING}}>
+          {/* Plain text, not a Chip: language names keep their case ("php", "Go"). */}
+          <div
+            style={{
+              fontFamily: MONO,
+              fontWeight: 500,
+              fontSize: 40,
+              color: palette.muted,
+              marginBottom: 18,
+              paddingLeft: BAR_WIDTH + ROW_PADDING_LEFT,
+            }}
+          >
+            {scene.language}
           </div>
           <div
             style={{

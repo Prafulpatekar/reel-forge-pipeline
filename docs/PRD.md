@@ -91,7 +91,12 @@ EventBridge (daily) ─► Discovery Lambda ─► Haiku ranking ─► Telegram
 - **FR-7** Every claim in the script lists the source excerpt IDs that support it. Claims without evidence are rejected.
 - **FR-8** Scene JSON names a template type from the template catalogue (§6) and supplies only that template's typed fields. It is validated against the schema; invalid output gets one retry with the error, then the step fails and the owner is notified.
 - **FR-8a** **Script style (owner decision, 19 Dec 2026, after reviewing the PHP2Shell reel):** a reel is told as a plain-language story, not a technical walkthrough.
-  - Arc: hook with the stakes, what happened, who is affected and how, what is happening now, what to do, outro.
+  - Arc (the spine): `hook`, `what_happened`, `impact`, `response`, `action`, `outro`, in that order, all required. `action` takes 1 to 2 scenes, one per audience.
+  - The hook narration is at most 10 words. Total spoken length stays within the 60 s ceiling (at most 130 words).
+  - Each reel declares a story type and a status label: done or not done by type (`fix_available` / `no_fix_yet`, `restored` / `ongoing`, `contained` / `investigating`, `resolved` / `ongoing`). A done label needs a status excerpt; a not-done label means the response must say so.
+  - Audience rules: library vulnerabilities address developers, product vulnerabilities IT admins, breaches and outages everyday users; other stories at least one audience. Each audience gets exactly one action scene.
+  - Impact claims are `reported` or `possible`; a possible claim must use a hedge word (could, may, might, can).
+  - Every spine entry cites `<source_id>.<excerpt_id>` excerpts from its own scene's sources. Rules and models: `docs/superpowers/specs/2026-12-19-story-spine-and-clean-style-design.md` §5.3-5.4.
   - Plain language: jargon is explained with an everyday comparison or dropped.
   - No CVE IDs or long digit strings are spoken; they appear on screen only, if at all.
   - Total 45 to 60 s, about 100 to 130 spoken words, usually 6 to 7 scenes.

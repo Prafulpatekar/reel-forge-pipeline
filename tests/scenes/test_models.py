@@ -23,7 +23,14 @@ def _load(tmp_path: Path, data: dict[str, Any]) -> Any:
 def test_minimal_reel_loads() -> None:
     reel = load_reel(FIXTURE)
     assert reel.reel_id == "php-eol"
-    assert [s.template for s in reel.scenes] == ["hook", "headline", "outro"]
+    assert [s.template for s in reel.scenes] == [
+        "hook",
+        "headline",
+        "list",
+        "headline",
+        "steps",
+        "outro",
+    ]
 
 
 def test_unknown_template_rejected(tmp_path: Path) -> None:
@@ -57,7 +64,7 @@ def test_first_scene_must_be_hook(tmp_path: Path) -> None:
 
 def test_last_scene_must_be_outro(tmp_path: Path) -> None:
     data = _data()
-    data["scenes"][1], data["scenes"][2] = data["scenes"][2], data["scenes"][1]
+    data["scenes"][4], data["scenes"][5] = data["scenes"][5], data["scenes"][4]
     with pytest.raises(ReelError, match="outro"):
         _load(tmp_path, data)
 
@@ -76,12 +83,21 @@ def test_accent_must_be_in_headline(tmp_path: Path) -> None:
         _load(tmp_path, data)
 
 
+def test_accent_must_start_and_end_on_word_boundaries(tmp_path: Path) -> None:
+    data = _data()
+    data["scenes"][0].update(headline="Patch CVE-2024-1234 now", accent="CVE-2024")
+    with pytest.raises(ReelError, match="whole word"):
+        _load(tmp_path, data)
+    data["scenes"][0]["accent"] = "CVE-2024-1234"
+    assert _load(tmp_path, data).scenes[0].accent == "CVE-2024-1234"
+
+
 def _code_scene(highlight: list[int]) -> dict[str, Any]:
     return {
         "id": "s2",
         "template": "code",
         "narration": "Run this.",
-        "source_ids": [],
+        "source_ids": ["php-net"],
         "title": "Upgrade",
         "language": "bash",
         "lines": ["a", "b"],
@@ -172,4 +188,9 @@ def test_long_but_fittable_word_accepted(tmp_path: Path) -> None:
 
 def test_php2shell_reference_reel_loads() -> None:
     reel = load_reel(Path(__file__).parents[2] / "examples" / "php2shell" / "reel.json")
+    assert reel.scenes
+
+
+def test_iis_reference_reel_loads() -> None:
+    reel = load_reel(Path(__file__).parents[2] / "examples" / "iis-oob-2026" / "reel.json")
     assert reel.scenes

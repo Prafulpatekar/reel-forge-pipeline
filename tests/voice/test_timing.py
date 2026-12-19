@@ -4,7 +4,8 @@ from pathlib import Path
 from pipeline.config.models import RenderConfig
 from pipeline.voice.timing import scene_frames, wav_duration_ms
 
-RENDER = RenderConfig(fps=30, width=1080, height=1920, scene_padding_ms=350, min_scene_ms=2000)
+RENDER = RenderConfig(fps=30, width=1080, height=1920, scene_padding_ms=350, min_scene_ms=2000, max_reel_ms=60000
+)
 
 
 def write_wav(path: Path, seconds: float, rate: int = 24000) -> None:

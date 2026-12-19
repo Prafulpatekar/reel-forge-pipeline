@@ -62,6 +62,7 @@ render:
   height: 1920
   scene_padding_ms: 350
   min_scene_ms: 2000
+  max_reel_ms: 60000
 """
 
 

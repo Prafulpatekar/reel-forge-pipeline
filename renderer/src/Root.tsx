@@ -5,16 +5,19 @@ import type {BrandProps, Scene} from './schema/render-props';
 import {validateRenderProps} from './schema/validate';
 import {TemplateScene} from './templates';
 import {BrandProvider} from './theme/BrandContext';
+import {ProgressBar} from './theme/ProgressBar';
 import {Stage} from './theme/Stage';
 import {Reel, calculateReelMetadata} from './Reel';
 
 type PreviewProps = {brand: BrandProps; scene: Scene};
 
+// Previews show the fixture's source IDs in the source line, so its placement can be checked.
 const TemplatePreview: React.FC<PreviewProps> = ({brand, scene}) => (
   <BrandProvider brand={brand}>
-    <Stage>
+    <Stage sourceLabel={scene.source_ids.join(' · ')}>
       <TemplateScene scene={scene} />
     </Stage>
+    <ProgressBar />
   </BrandProvider>
 );
 

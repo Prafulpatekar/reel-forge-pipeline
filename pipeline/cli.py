@@ -8,7 +8,7 @@ from collections.abc import Callable, Sequence
 from pathlib import Path
 
 from pipeline.config import AppConfig, ConfigError, load_config
-from pipeline.render.props import build_render_props
+from pipeline.render.props import ReelTooLongError, build_render_props, check_duration
 from pipeline.render.remotion import RenderError, next_version_dir, render_video
 from pipeline.scenes.models import ReelError, load_reel
 from pipeline.voice.base import VoiceError, VoiceProvider, VoiceResult, VoiceSegment
@@ -72,6 +72,7 @@ def _render_command(
     shutil.copyfile(reel_path, version_dir / "reel.json")
     props_path = version_dir / "props.json"
     props_path.write_text(props.model_dump_json(indent=2), encoding="utf-8")
+    check_duration(props, config.production.render.max_reel_ms)
     out_path = version_dir / "reel.mp4"
     render(props_path, version_dir, out_path, RENDERER_DIR)
     log.info("wrote %s", out_path)
@@ -96,7 +97,7 @@ def main(
         logging.basicConfig(level=logging.INFO, format="%(message)s", stream=sys.stderr)
     try:
         _render_command(args, make_voice, render, audio_cache_dir)
-    except (ConfigError, ReelError, VoiceError, RenderError) as error:
+    except (ConfigError, ReelError, ReelTooLongError, VoiceError, RenderError) as error:
         print(f"error: {error}", file=sys.stderr)
         return 1
     return 0

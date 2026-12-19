@@ -129,6 +129,7 @@ class RenderConfig(StrictModel):
     height: Annotated[int, Field(ge=360, le=4096)]
     scene_padding_ms: Annotated[int, Field(ge=0, le=2000)]
     min_scene_ms: Annotated[int, Field(ge=500, le=10000)]
+    max_reel_ms: Annotated[int, Field(ge=10000, le=180000)]
 
 
 class ProductionConfig(StrictModel):

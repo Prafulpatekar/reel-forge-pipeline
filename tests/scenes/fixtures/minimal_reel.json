@@ -20,8 +20,34 @@
       "source_ids": ["php-net"], "title": "Support ends", "summary": "Upgrade before security fixes stop."
     },
     {
-      "id": "s3", "template": "outro", "narration": "Follow for more.",
-      "source_ids": [], "cta": "Follow for more"
+      "id": "s3", "template": "list", "narration": "After that, sites still running it get no safety updates.",
+      "source_ids": ["php-net"], "title": "Who is affected", "items": ["Websites on PHP 8.1", "Hosting providers"]
+    },
+    {
+      "id": "s4", "template": "headline", "narration": "Newer supported versions are ready to use.",
+      "source_ids": ["php-net"], "title": "Fix available", "summary": "Newer PHP versions still get fixes."
+    },
+    {
+      "id": "s5", "template": "steps", "narration": "Admins should plan the move to a supported version.",
+      "source_ids": ["php-net"], "title": "What to do", "steps": ["Check your version", "Plan the upgrade"]
+    },
+    {
+      "id": "s6", "template": "outro", "narration": "Follow for more.",
+      "source_ids": ["php-net"], "cta": "Follow for more"
     }
+  ],
+  "story": {
+    "type": "product_vuln",
+    "status": "fix_available",
+    "status_excerpt_ids": ["php-net.e1"],
+    "audiences": ["it_admins"]
+  },
+  "spine": [
+    {"scene_id": "s1", "beat": "hook", "excerpt_ids": ["php-net.e1"]},
+    {"scene_id": "s2", "beat": "what_happened", "excerpt_ids": ["php-net.e1"]},
+    {"scene_id": "s3", "beat": "impact", "excerpt_ids": ["php-net.e1"], "claim_kind": "reported"},
+    {"scene_id": "s4", "beat": "response", "excerpt_ids": ["php-net.e1"]},
+    {"scene_id": "s5", "beat": "action", "excerpt_ids": ["php-net.e1"], "audience": "it_admins"},
+    {"scene_id": "s6", "beat": "outro", "excerpt_ids": ["php-net.e1"]}
   ]
 }

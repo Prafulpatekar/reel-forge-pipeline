@@ -13,7 +13,7 @@ const Side: React.FC<{side: CompareSide; color: string; start: number}> = ({
   start,
 }) => (
   <Appear start={start} y={30}>
-    <Panel borderColor={color} style={{textAlign: 'left'}}>
+    <Panel>
       <Chip
         label={side.label}
         color={color}

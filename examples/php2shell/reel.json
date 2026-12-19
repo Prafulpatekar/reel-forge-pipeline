@@ -119,7 +119,7 @@
     {
       "id": "s1",
       "template": "hook",
-      "narration": "In October, two flaws in PHP itself let a stranger run code on a web server, no password needed. Both were rated critical.",
+      "narration": "Strangers could run code on your server without a password.",
       "source_ids": [
         "cert-eu",
         "datadog"
@@ -131,49 +131,58 @@
     {
       "id": "s2",
       "template": "headline",
-      "narration": "Nicknamed PHP2Shell, the bugs lived inside PHP, not in any website's code. So even a well-built site was exposed until PHP shipped fixes on October 21, 2026.",
+      "narration": "Two flaws, nicknamed PHP2Shell, were found in PHP itself, not in any website's code. So even a well-built site was exposed.",
       "source_ids": [
         "datadog",
         "the-hacker-news"
       ],
       "title": "PHP2Shell: the bug was in PHP itself",
-      "summary": "Not in any website's code. Even a well-built site was exposed until the fix on October 21, 2026."
+      "summary": "Not in any website's code, so even a well-built site was exposed."
     },
     {
       "id": "s3",
-      "template": "compare",
-      "narration": "Think of your login page as the front door. This attack strikes before anyone checks the door, and every server running PHP for the web was at risk.",
+      "template": "list",
+      "narration": "Think of your login page as the front door. This attack strikes before anyone checks it, and every PHP web server was at risk.",
       "source_ids": [
         "cert-eu",
         "datadog"
       ],
       "title": "Why it matters",
-      "left": {
-        "label": "Normal visitor",
-        "text": "Has to get past your login page first"
-      },
-      "right": {
-        "label": "This attack",
-        "text": "Strikes before your site's code even runs"
-      }
+      "items": [
+        "Hits before your login is checked",
+        "No password needed",
+        "Every PHP web server at risk"
+      ]
     },
     {
       "id": "s4",
-      "template": "steps",
-      "narration": "Now attack code is public, exploit attempts have been reported, and the US agency CISA lists both flaws as known exploited.",
+      "template": "list",
+      "narration": "Attackers were already trying it, attack code is now public, and the US agency CISA lists both flaws as known exploited.",
       "source_ids": [
         "datadog",
         "rapid7"
       ],
       "title": "What's happening now",
-      "steps": [
-        "Public exploit code is out",
-        "Exploit attempts reported in the wild",
-        "CISA lists both as known exploited"
+      "items": [
+        "Exploit attempts reported",
+        "Public attack code is out",
+        "CISA: known exploited"
       ]
     },
     {
       "id": "s5",
+      "template": "headline",
+      "narration": "On October 21, the PHP team shipped fixes, and even backports for old versions that no longer get updates.",
+      "source_ids": [
+        "cert-eu",
+        "datadog",
+        "rapid7"
+      ],
+      "title": "Fixed on October 21, 2026",
+      "summary": "Patched in 8.5.12, 8.4.27, 8.3.36 and 8.2.35, plus source backports for 7.4, 8.0 and 8.1."
+    },
+    {
+      "id": "s6",
       "template": "steps",
       "narration": "So if you run PHP, update to the latest patch for your version and restart it. On an old version, ask your vendor or upgrade.",
       "source_ids": [
@@ -188,13 +197,89 @@
       ]
     },
     {
-      "id": "s6",
+      "id": "s7",
       "template": "outro",
       "narration": "Patch PHP today. Follow for more.",
       "source_ids": [
         "cert-eu"
       ],
       "cta": "Patch PHP today."
+    }
+  ],
+  "story": {
+    "type": "product_vuln",
+    "status": "fix_available",
+    "status_excerpt_ids": [
+      "cert-eu.e1",
+      "datadog.e3"
+    ],
+    "audiences": [
+      "it_admins"
+    ]
+  },
+  "spine": [
+    {
+      "scene_id": "s1",
+      "beat": "hook",
+      "excerpt_ids": [
+        "cert-eu.e1",
+        "datadog.e1"
+      ]
+    },
+    {
+      "scene_id": "s2",
+      "beat": "what_happened",
+      "excerpt_ids": [
+        "the-hacker-news.e1",
+        "datadog.e1"
+      ]
+    },
+    {
+      "scene_id": "s3",
+      "beat": "impact",
+      "excerpt_ids": [
+        "cert-eu.e4",
+        "datadog.e1"
+      ],
+      "claim_kind": "reported"
+    },
+    {
+      "scene_id": "s4",
+      "beat": "impact",
+      "excerpt_ids": [
+        "datadog.e2",
+        "rapid7.e2",
+        "rapid7.e5",
+        "rapid7.e3"
+      ],
+      "claim_kind": "reported"
+    },
+    {
+      "scene_id": "s5",
+      "beat": "response",
+      "excerpt_ids": [
+        "cert-eu.e1",
+        "cert-eu.e5",
+        "datadog.e3",
+        "rapid7.e4"
+      ]
+    },
+    {
+      "scene_id": "s6",
+      "beat": "action",
+      "excerpt_ids": [
+        "cert-eu.e1",
+        "cert-eu.e5",
+        "the-hacker-news.e3"
+      ],
+      "audience": "it_admins"
+    },
+    {
+      "scene_id": "s7",
+      "beat": "outro",
+      "excerpt_ids": [
+        "cert-eu.e1"
+      ]
     }
   ]
 }

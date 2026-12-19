@@ -3,6 +3,11 @@ from pipeline.scenes.models import BrandProps, Reel, ReelError, RenderProps, Ren
 from pipeline.voice.base import VoiceResult
 from pipeline.voice.timing import scene_frames
 
+
+class ReelTooLongError(Exception):
+    """The rendered reel, padding included, is over the configured ceiling."""
+
+
 _MAX_SOURCE_LABELS = 2
 _LABEL_SEPARATOR = " · "
 _LABEL_MAX_CHARS = 80  # RenderScene.source_label limit
@@ -44,3 +49,13 @@ def build_render_props(reel: Reel, audio: dict[str, VoiceResult], config: AppCon
         ),
         scenes=scenes,
     )
+
+
+def check_duration(props: RenderProps, max_reel_ms: int) -> None:
+    """Refuse a reel whose rendered length exceeds the ceiling. One frame over fails."""
+    total_frames = sum(scene.duration_frames for scene in props.scenes)
+    if total_frames * 1000 > max_reel_ms * props.fps:
+        raise ReelTooLongError(
+            f"reel is {total_frames / props.fps:.2f} s ({total_frames} frames); "
+            f"the limit is {max_reel_ms / 1000:.0f} s ({max_reel_ms * props.fps // 1000} frames)"
+        )

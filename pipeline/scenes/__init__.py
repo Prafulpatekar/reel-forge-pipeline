@@ -20,8 +20,19 @@ from pipeline.scenes.models import (
     StepsScene,
     load_reel,
 )
+from pipeline.scenes.story import (
+    Audience,
+    Beat,
+    SpineEntry,
+    Story,
+    StoryType,
+    check_spine,
+    spoken_word_count,
+)
 
 __all__ = [
+    "Audience",
+    "Beat",
     "BrandProps",
     "CodeScene",
     "CompareScene",
@@ -37,7 +48,12 @@ __all__ = [
     "RenderScene",
     "Scene",
     "SourceRef",
+    "SpineEntry",
     "StatScene",
     "StepsScene",
+    "Story",
+    "StoryType",
+    "check_spine",
     "load_reel",
+    "spoken_word_count",
 ]

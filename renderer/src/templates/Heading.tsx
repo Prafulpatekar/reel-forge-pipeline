@@ -15,6 +15,7 @@ export const Heading: React.FC<{text: string; start?: number; fit?: FitRule}> = 
       style={{
         fontSize: fitFontSize(text, fit),
         fontWeight: 800,
+        letterSpacing: '-0.02em',
         lineHeight: 1.08,
         overflowWrap: 'anywhere',
       }}

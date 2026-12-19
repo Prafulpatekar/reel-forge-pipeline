@@ -24,25 +24,17 @@ export const Steps: React.FC<{scene: StepsScene}> = ({scene}) => {
                 padding: '24px 32px',
                 borderRadius: 26,
                 background: palette.panel,
-                border: `3px solid ${palette.line}`,
                 boxSizing: 'border-box',
               }}
             >
               <div
                 style={{
                   flex: 'none',
-                  width: 84,
-                  height: 84,
-                  borderRadius: 999,
-                  border: `4px solid ${palette.accent}`,
-                  background: `${palette.accent}22`,
+                  width: 64,
                   color: palette.accent,
                   fontFamily: MONO,
                   fontWeight: 700,
-                  fontSize: 44,
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
+                  fontSize: 56,
                 }}
               >
                 {index + 1}

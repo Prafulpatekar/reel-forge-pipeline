@@ -36,3 +36,4 @@
 
 - Conventional, small commits (`feat:`, `fix:`, `docs:`, `chore:`, `test:`), one concern each.
 - Never commit generated media (`out/`, `*.mp4`, `*.wav`), `node_modules`, virtualenvs, Terraform state or `.env`.
+- Commit messages and PR descriptions carry no AI attribution: no `Co-Authored-By: Claude`, no "Generated with" lines.

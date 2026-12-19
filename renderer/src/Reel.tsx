@@ -5,6 +5,7 @@ import type {RenderProps} from './schema/render-props';
 import {validateRenderProps} from './schema/validate';
 import {TemplateScene} from './templates';
 import {BrandProvider} from './theme/BrandContext';
+import {ProgressBar} from './theme/ProgressBar';
 import {Stage} from './theme/Stage';
 
 // Remotion requires props to be an object type with an index signature; the generated
@@ -36,5 +37,6 @@ export const Reel: React.FC<ReelProps> = ({brand, scenes}) => (
         </Series.Sequence>
       ))}
     </Series>
+    <ProgressBar />
   </BrandProvider>
 );

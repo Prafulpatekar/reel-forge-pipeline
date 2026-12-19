@@ -4,6 +4,7 @@ The renderer's TypeScript types and validation are generated from these models
 (see ``pipeline.scenes.schema``), so field names and limits here are a contract.
 """
 
+import re
 import unicodedata
 from pathlib import Path
 from typing import Annotated, Literal, Self
@@ -18,6 +19,7 @@ from pydantic import (
 )
 
 from pipeline.config.models import Identifier, Palette, StrictModel
+from pipeline.scenes.story import SceneId, SpineEntry, Story, check_spine
 from pipeline.validation import describe_errors
 
 _EMOJI_RANGES = ((0x1F000, 0x1FAFF), (0x2600, 0x27BF))
@@ -42,7 +44,6 @@ def _plain_text(value: str) -> str:
 
 
 Narration = Annotated[str, Field(min_length=1, max_length=400), AfterValidator(_plain_text)]
-SceneId = Annotated[str, Field(pattern=r"^s[0-9]{1,2}$")]
 
 
 class Excerpt(StrictModel):
@@ -98,8 +99,13 @@ class HookScene(_SceneBase):
 
     @model_validator(mode="after")
     def _accent_in_headline(self) -> Self:
-        if self.accent is not None and self.accent not in self.headline:
+        if self.accent is None:
+            return self
+        if self.accent not in self.headline:
             raise ValueError("accent must be a substring of headline")
+        # The renderer splits the headline around the accent; a mid-word split shows a gap.
+        if not re.search(rf"(?<!\S){re.escape(self.accent)}(?!\S)", self.headline):
+            raise ValueError("accent must be a whole word or words of headline")
         return self
 
 
@@ -205,6 +211,8 @@ class Reel(StrictModel):
     title: Annotated[str, Field(min_length=1, max_length=100)]
     sources: Annotated[list[SourceRef], Field(min_length=1, max_length=10)]
     scenes: Annotated[list[Scene], Field(min_length=3, max_length=12)]
+    story: Story
+    spine: list[SpineEntry]
 
     @model_validator(mode="after")
     def _structure(self) -> Self:
@@ -225,6 +233,7 @@ class Reel(StrictModel):
             unknown = [sid for sid in scene.source_ids if sid not in source_ids]
             if unknown:
                 raise ValueError(f"scene {scene.id} uses unknown source_ids: {', '.join(unknown)}")
+        check_spine(self)
         return self
 
 

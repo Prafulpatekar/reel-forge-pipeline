@@ -28,6 +28,7 @@ export const Outro: React.FC<{scene: OutroScene}> = ({scene}) => {
               width: 920,
             }),
             fontWeight: 800,
+            letterSpacing: '-0.02em',
             lineHeight: 1.1,
             overflowWrap: 'anywhere',
           }}
@@ -43,7 +44,6 @@ export const Outro: React.FC<{scene: OutroScene}> = ({scene}) => {
             padding: '34px 48px',
             borderRadius: 36,
             background: palette.panel,
-            border: `3px solid ${palette.secondary}`,
             boxSizing: 'border-box',
           }}
         >

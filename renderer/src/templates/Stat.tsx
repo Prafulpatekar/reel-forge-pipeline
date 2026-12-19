@@ -33,11 +33,11 @@ export const Stat: React.FC<{scene: StatScene}> = ({scene}) => {
             width: 920,
           }),
           fontWeight: 800,
+          letterSpacing: '-0.02em',
           lineHeight: 1,
           whiteSpace: 'nowrap',
           fontVariantNumeric: 'tabular-nums',
           color: palette.accent,
-          textShadow: `0 0 60px ${palette.accent}55`,
           opacity: Math.min(1, parsed ? progress * 4 : pop),
           scale: parsed ? 1 : pop,
         }}

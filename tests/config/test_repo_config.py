@@ -21,3 +21,21 @@ def test_repo_config_is_valid() -> None:
     assert not cfg.platforms.x.enabled
     assert cfg.production.voice.voice == "af_heart"
     assert cfg.production.render.fps == 30
+
+
+def test_repo_config_has_60s_ceiling() -> None:
+    assert load_config(REPO_CONFIG).production.render.max_reel_ms == 60000
+
+
+def test_repo_config_palette_is_option_a() -> None:
+    palette = load_config(REPO_CONFIG).brand.palette
+    assert palette.model_dump() == {
+        "bg": "#0B0B0F",
+        "panel": "#18181B",
+        "line": "#27272A",
+        "text": "#F4F4F5",
+        "muted": "#A1A1AA",
+        "accent": "#FACC15",
+        "alert": "#EF4444",
+        "secondary": "#A1A1AA",
+    }

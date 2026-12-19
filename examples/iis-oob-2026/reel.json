@@ -63,64 +63,74 @@
     {
       "id": "s1",
       "template": "hook",
-      "narration": "Microsoft just shipped an extra fix for its web server software, because attackers are already using the flaw.",
+      "narration": "That login page you trust? Attackers are slipping past it.",
       "source_ids": [
         "msrc",
         "the-hacker-news"
       ],
       "kicker": "CRITICAL · CVE-2026-105519",
-      "headline": "Attackers are using a hole in Microsoft's web server",
-      "accent": "a hole"
+      "headline": "Attackers are slipping past login pages",
+      "accent": "login pages"
     },
     {
       "id": "s2",
       "template": "headline",
-      "narration": "The software is called IIS, the program that serves websites. On December 10, Microsoft patched a flaw that lets outsiders slip past a site's access checks.",
+      "narration": "The flaw is in IIS, Microsoft's software that runs websites. It lets a stranger get past a site's access checks without a password.",
       "source_ids": [
         "msrc",
         "the-hacker-news"
       ],
-      "title": "A flaw in IIS, the web server",
-      "summary": "Microsoft published the fix on December 10, 2026, outside its usual schedule."
+      "title": "A flaw in IIS, Microsoft's web server",
+      "summary": "A stranger can get past a site's access checks without logging in."
     },
     {
       "id": "s3",
-      "template": "issue",
-      "narration": "Not every server is exposed. It takes a certain login setup. If that's yours, a stranger could walk past the lock without a password.",
+      "template": "list",
+      "narration": "It only hits sites with a certain login setup. On those, an attacker could reach the private pages behind the login, and even run their own code.",
       "source_ids": [
         "msrc",
         "the-hacker-news"
       ],
-      "tag": "WHO IS AT RISK",
-      "title": "Sites with a login wall",
-      "points": [
-        "Apps using ASP.NET Forms login",
-        "Pages locked down in settings",
-        "Not every server is set up this way"
-      ],
-      "icon": "lock"
+      "title": "Why it matters",
+      "items": [
+        "Private pages behind the login",
+        "Could even run their own code",
+        "Only some login setups"
+      ]
     },
     {
       "id": "s4",
-      "template": "steps",
-      "narration": "And it's not just theory. Microsoft says it is aware of active exploitation, and the US agency CISA lists the flaw as known exploited.",
+      "template": "list",
+      "narration": "And it's not just theory. Microsoft says attackers are already using it, and the US agency CISA lists it as known exploited.",
       "source_ids": [
         "msrc",
         "the-hacker-news"
       ],
       "title": "What's happening now",
-      "steps": [
+      "items": [
         "Microsoft: active exploitation",
-        "CISA lists it as known exploited",
+        "CISA: known exploited",
         "Federal deadline: December 13, 2026"
       ]
     },
     {
       "id": "s5",
-      "template": "steps",
-      "narration": "So install the update, then restart the machine. Restarting just the website isn't enough. Start with servers facing the internet.",
+      "template": "headline",
+      "narration": "On December 10, Microsoft's engineers published an extra fix, outside their usual update schedule.",
       "source_ids": [
-        "msrc"
+        "msrc",
+        "the-hacker-news"
+      ],
+      "title": "Fixed on December 10, 2026",
+      "summary": "An out-of-band IIS security update, released outside Microsoft's usual schedule."
+    },
+    {
+      "id": "s6",
+      "template": "steps",
+      "narration": "So if you run IIS, install the update, then restart the whole server. Restarting just the website isn't enough. Start with servers facing the internet.",
+      "source_ids": [
+        "msrc",
+        "the-hacker-news"
       ],
       "title": "What to do",
       "steps": [
@@ -130,13 +140,87 @@
       ]
     },
     {
-      "id": "s6",
+      "id": "s7",
       "template": "outro",
       "narration": "Patch IIS today. Follow for more.",
       "source_ids": [
         "msrc"
       ],
       "cta": "Patch IIS today."
+    }
+  ],
+  "story": {
+    "type": "product_vuln",
+    "status": "fix_available",
+    "status_excerpt_ids": [
+      "the-hacker-news.e1",
+      "msrc.e5"
+    ],
+    "audiences": [
+      "it_admins"
+    ]
+  },
+  "spine": [
+    {
+      "scene_id": "s1",
+      "beat": "hook",
+      "excerpt_ids": [
+        "msrc.e1",
+        "msrc.e2"
+      ]
+    },
+    {
+      "scene_id": "s2",
+      "beat": "what_happened",
+      "excerpt_ids": [
+        "msrc.e2",
+        "the-hacker-news.e1",
+        "the-hacker-news.e4"
+      ]
+    },
+    {
+      "scene_id": "s3",
+      "beat": "impact",
+      "excerpt_ids": [
+        "msrc.e2",
+        "the-hacker-news.e2",
+        "the-hacker-news.e3"
+      ],
+      "claim_kind": "possible"
+    },
+    {
+      "scene_id": "s4",
+      "beat": "impact",
+      "excerpt_ids": [
+        "msrc.e1",
+        "the-hacker-news.e5"
+      ],
+      "claim_kind": "reported"
+    },
+    {
+      "scene_id": "s5",
+      "beat": "response",
+      "excerpt_ids": [
+        "msrc.e5",
+        "the-hacker-news.e1"
+      ]
+    },
+    {
+      "scene_id": "s6",
+      "beat": "action",
+      "excerpt_ids": [
+        "msrc.e3",
+        "msrc.e4",
+        "the-hacker-news.e1"
+      ],
+      "audience": "it_admins"
+    },
+    {
+      "scene_id": "s7",
+      "beat": "outro",
+      "excerpt_ids": [
+        "msrc.e1"
+      ]
     }
   ]
 }

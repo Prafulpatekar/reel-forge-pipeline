@@ -58,6 +58,9 @@ def test_render_runs_pipeline_with_fakes(tmp_path: Path) -> None:
         "s1.wav",
         "s2.wav",
         "s3.wav",
+        "s4.wav",
+        "s5.wav",
+        "s6.wav",
     ]
     assert (version / "reel.mp4").read_bytes() == b"mp4"
     props = json.loads((version / "props.json").read_text(encoding="utf-8"))
@@ -65,6 +68,9 @@ def test_render_runs_pipeline_with_fakes(tmp_path: Path) -> None:
         "audio/s1.wav",
         "audio/s2.wav",
         "audio/s3.wav",
+        "audio/s4.wav",
+        "audio/s5.wav",
+        "audio/s6.wav",
     ]
     assert renderer.calls == [(version / "props.json", version, version / "reel.mp4")]
 
@@ -77,9 +83,9 @@ def test_second_run_makes_new_version_and_hits_cache(
     with caplog.at_level(logging.INFO, logger="pipeline"):
         assert run(tmp_path, voice, renderer) == 0
     assert (tmp_path / "out" / "php-eol" / "v2" / "reel.mp4").is_file()
-    assert voice.received == [["s1", "s2", "s3"]]
+    assert voice.received == [["s1", "s2", "s3", "s4", "s5", "s6"]]
     assert "voice process did not run" in caplog.text
-    assert "cache hit: s1, s2, s3" in caplog.text
+    assert "cache hit: s1, s2, s3, s4, s5, s6" in caplog.text
 
 
 def test_invalid_reel_returns_error_without_traceback(
@@ -95,3 +101,23 @@ def test_invalid_reel_returns_error_without_traceback(
     )
     assert code == 1
     assert "bad.json" in capsys.readouterr().err
+
+
+def test_cli_stops_before_render_when_too_long(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    class LongVoice(FakeVoice):
+        def synthesize(self, segments: list[VoiceSegment], out_dir: Path) -> list[VoiceResult]:
+            results = []
+            for segment in segments:
+                path = out_dir / f"{segment.id}.wav"
+                seconds = 61 / len(segments)
+                write_wav(path, seconds)
+                results.append(VoiceResult(segment.id, path, round(seconds * 1000)))
+            return results
+
+    renderer = FakeRenderer()
+    assert run(tmp_path, LongVoice(), renderer) == 1
+    assert renderer.calls == []
+    assert "the limit is 60 s" in capsys.readouterr().err
+    assert (tmp_path / "out" / "php-eol" / "v1" / "props.json").is_file()
